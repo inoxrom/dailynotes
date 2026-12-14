@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <title>Daily Notes</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/daily.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Calendar">
+        <a class="brand" href="/" aria-label="Daily Notes home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>daybook</span>
+        </a>
+        <div class="calendar">
+          <div class="calendar-heading">
+            <h2 id="month-label" aria-live="polite"></h2>
+            <div class="month-controls">
+              <button id="previous-month" class="icon-button" type="button" aria-label="Previous month">‹</button>
+              <button id="next-month" class="icon-button" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="weekdays" aria-hidden="true">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div id="calendar-days" class="calendar-days" role="group" aria-label="Days of the month"></div>
+          <p id="calendar-error" class="error-message" role="status" hidden></p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="today-dot" aria-hidden="true"></span>
+          <span>One day at a time</span>
+        </div>
+      </aside>
+
+      <aside class="history-sidebar" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <p class="history-kicker">LOOKING BACK</p>
+            <h2 id="history-title">Your days</h2>
+          </div>
+          <span id="history-count" class="history-count"></span>
+        </div>
+        <p class="history-description">Every note, all in one place.</p>
+        <p id="history-error" class="error-message" role="status" hidden></p>
+        <nav id="history-list" class="history-list" aria-label="Past daily notes"></nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button id="today-button" class="today-button" type="button">Go to today</button>
+        </header>
+        <section class="note-panel" aria-labelledby="note-title">
+          <div class="note-heading">
+            <div>
+              <p id="note-kicker" class="note-kicker"></p>
+              <h1 id="note-title"></h1>
+            </div>
+            <span id="save-status" class="save-status" role="status">Loading…</span>
+          </div>
+
+          <div class="task-section">
+            <div class="section-heading">
+              <h2>Your lists</h2>
+              <span id="task-summary" class="task-count"></span>
+            </div>
+            <div id="list-container" class="list-container" aria-live="polite"></div>
+            <form id="add-list-form" class="add-list-form">
+              <label class="sr-only" for="new-list-title">Name a new list</label>
+              <span class="add-icon" aria-hidden="true">+</span>
+              <input id="new-list-title" name="title" type="text" maxlength="100" placeholder="Add another list…" autocomplete="off">
+              <button type="submit">Add list</button>
+            </form>
+          </div>
+          <p class="carryover-hint">Unchecked tasks roll forward when you open a new day.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
