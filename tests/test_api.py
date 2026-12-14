@@ -2,6 +2,7 @@ import json
 import tempfile
 import threading
 import unittest
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -94,6 +95,20 @@ class DailyNotesApiTests(unittest.TestCase):
             (Path(self.temporary_directory.name) / "20261213.md").read_text(encoding="utf-8"),
             "# Sunday, December 13, 2026\n",
         )
+
+    def test_oversized_json_body_returns_http_413(self) -> None:
+        body = b" " * (app.MAX_REQUEST_SIZE + 1)
+        request = urllib.request.Request(
+            f"{self.base_url}/api/note?date=20261213",
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            urllib.request.urlopen(request, timeout=5)
+
+        self.assertEqual(error.exception.code, 413)
 
 
 if __name__ == "__main__":
